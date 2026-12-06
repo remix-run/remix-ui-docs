@@ -68,6 +68,8 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: remix/docs/ui/build/site
+          # Prerendered npm assets live under `assets/npm/.pnpm/`
+          include-hidden-files: true
 
   deploy:
     name: Deploy UI docs
