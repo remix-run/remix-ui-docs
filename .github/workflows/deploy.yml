@@ -1,16 +1,14 @@
 name: Deploy Remix UI docs
 
 on:
-  push:
-    branches: [main]
+  # Triggered by the remix repo's publish workflow on each release
   repository_dispatch:
     types: [update-ui]
   workflow_dispatch:
     inputs:
       ref:
-        description: Remix branch, tag, or commit to deploy
+        description: Remix release tag (e.g. remix@3.4.0), branch, or commit to deploy
         required: true
-        default: main
         type: string
 
 permissions:
@@ -33,7 +31,7 @@ jobs:
         with:
           repository: remix-run/remix
           path: remix
-          ref: ${{ github.event.client_payload.ref || inputs.ref || 'main' }}
+          ref: ${{ github.event.client_payload.ref || inputs.ref }}
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v6

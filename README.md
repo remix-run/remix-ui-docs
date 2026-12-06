@@ -8,8 +8,9 @@ This repository builds and deploys the [Remix](https://github.com/remix-run/remi
 
 Deployments run when:
 
-- A commit is pushed to this repository's `main` branch.
-- The **Deploy Remix UI docs** workflow is run manually. Its `ref` input accepts a Remix branch, tag, or commit.
-- This repository receives an `update-ui` repository dispatch. The optional `ref` client payload selects the Remix source ref.
+- This repository receives an `update-ui` repository dispatch from the Remix publish workflow on a release, with `client_payload.ref` set to the release tag.
+- The **Deploy Remix UI docs** workflow is run manually with a required `ref` input (a Remix release tag, branch, or commit), from the Actions tab or with:
 
-Deployments default to the Remix `main` branch.
+```sh
+gh workflow run deploy.yml -R remix-run/remix-ui-docs -f ref=remix@<version>
+```
